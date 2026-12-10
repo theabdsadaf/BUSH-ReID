@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the research code."
+authors:
+  - given-names: Sadaf
+    family-names: Abdullah
+title: "Masked Training and Teacher-Guided Ranking for Video Person Re-Identification"
+type: software

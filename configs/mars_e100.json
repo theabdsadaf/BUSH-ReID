@@ -1,0 +1,31 @@
+{
+  "config": {
+    "lr": 5e-05,
+    "head": 0.0003,
+    "decay": 1.0,
+    "wd": 0.05,
+    "kd": 2.0,
+    "margin": 0.3,
+    "P": 8,
+    "K": 2,
+    "cross": false,
+    "temporal": false,
+    "crop": false,
+    "mask": 0.25
+  },
+  "seed": 468,
+  "epochs": 100,
+  "warmup": 5,
+  "frames": 4,
+  "steps": 471,
+  "resolution": [
+    256,
+    128
+  ],
+  "clean_weight": 0.7,
+  "label_smoothing": 0.1,
+  "validation_every": 10,
+  "test_every": 25,
+  "commit": "6876159a11b4df116f30f667f8c9888617df0751",
+  "pretrained_sha": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+}

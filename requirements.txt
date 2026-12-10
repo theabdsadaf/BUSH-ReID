@@ -1,0 +1,6 @@
+# Components and local training entry point. Consult the pinned DINOv3 source for its own dependencies.
+torch
+torchvision
+numpy
+scipy
+Pillow

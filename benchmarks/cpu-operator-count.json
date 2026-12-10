@@ -1,0 +1,32 @@
+{
+  "torch": "2.9.1+cpu",
+  "resolution": [
+    256,
+    128
+  ],
+  "batch_size": 1,
+  "counter": "PyTorch FlopCounterMode, CPU FP32, math SDPA; multiply-add counts as two FLOPs",
+  "rows": [
+    {
+      "model": "BUSH",
+      "frames": 4,
+      "embedding": 384,
+      "parameters": 21601152,
+      "forward_gflops": 24.198782976
+    },
+    {
+      "model": "BUSH",
+      "frames": 8,
+      "embedding": 384,
+      "parameters": 21601152,
+      "forward_gflops": 48.397565952
+    },
+    {
+      "model": "PSTA",
+      "frames": 8,
+      "embedding": 1024,
+      "parameters": 35425311,
+      "forward_gflops": 74.687813632
+    }
+  ]
+}

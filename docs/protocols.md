@@ -1,0 +1,19 @@
+# Method and evaluation
+
+For the E100 runs, a batch contains eight identities with two clips per identity. The four-frame student produces 384-dimensional, mean-pooled features. A linear head acts on the unnormalized features. Euclidean batch-hard triplet loss acts on unit-normalized features with margin 0.3. Clean and masked classification use label smoothing 0.1. Their task losses receive weights 0.7 and 0.3.
+
+The mask samples 32 of the 128 spatial patches per clip and zeros those pixels across every frame and channel after image normalization. The clean student matches the pairwise cosine similarity matrix of the aligned PSTA teacher embeddings. For every anchor, positive and negative, a relational margin subtracts negative similarity from positive similarity. Positive teacher margins select the contributing triples. The target and sensitivity weights are detached. The masked student's shortfall contributes a weighted squared hinge penalty. The implementation averages the similarity and margin losses and multiplies that average by two. [Objective](../losses/bush.py)
+
+MARS uses the official query indices against all test tracklets. Evaluation removes junk and same-identity, same-camera gallery entries before scoring. The MARS authors describe the dataset as an extension of Market-1501. [MARS dataset description](https://zheng-lab-anu.github.io/Project/project_mars.html)
+
+**MARS-to-Market transfer includes training identities.** We mapped the 563 training labels in the verified student training split back to original identity numbers using the frame filenames in all 7,551 tracklets. Of those 563 identities, 282 occur in the X-MARS test partition, which groups original MARS identities according to the Market-1501 test split. The overlap is 50.1% of BUSH training identities. The exact Market archive used in the evaluation was unavailable for a per-image audit. [X-MARS split construction](https://github.com/andreas-repp/x-mars/blob/master/x_mars_creator.py)
+
+The archived cross-evaluation code selects the first 150 identities in each of ten iLIDS-VID split rows, uses camera 1 for queries and camera 2 for the gallery, and averages across splits. This direction and split-half convention agree with the published reference implementation. Verifying the exact identity lists used by each result requires the original split matrix. [Reference iLIDS-VID loader](https://github.com/KaiyangZhou/deep-person-reid/blob/master/torchreid/data/datasets/video/ilidsvid.py)
+
+The project's archived PSTA MARS evaluation recorded 90.38 Rank-1 and 86.83 mAP over 1,840 valid queries from a 9,330-tracklet gallery. The student E100 test used 1,980 valid queries and all 12,180 test tracklets as the initial gallery. The PSTA figures describe that local teacher evaluation. A matched-protocol teacher run and the original publication are separate sources for comparison.
+
+The CUHK03 code specifies the detected new-protocol configuration. The protocol authors' file contains 767 training identities, 700 query identities, 1,400 queries and 5,332 gallery images. Those image counts match the code assertions, and the saved report records 1,400 valid queries. A fresh image-by-image comparison with the historical evaluation input remains pending. [CUHK03 detected protocol configuration](https://github.com/zhunzhong07/person-re-ranking/blob/master/evaluation/data/CUHK03/cuhk03_new_protocol_config_detected.mat)
+
+The saved MARS and Duke iLIDS split manifests have identical SHA-256 values. Both contain ten test splits with 150 identities each. Synthetic patch masking measures sensitivity to that transformation. Natural occlusion requires separate evidence.
+
+The [cross-dataset table](../results/cross_dataset.csv) identifies the training dataset, test dataset, checkpoint, mask ratio, valid queries and number of splits for each stored result. Use the overlap and protocol qualifications above when interpreting those rows.
